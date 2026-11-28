@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0d0d1a;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ========================
+   SCREENS
+======================== */
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px 20px;
+  background: linear-gradient(150deg, #0d0d1a 0%, #1a0a2e 50%, #0d1a2e 100%);
+}
+
+.screen.active {
+  display: flex;
+}
+
+.content {
+  text-align: center;
+  max-width: 580px;
+  width: 100%;
+  z-index: 10;
+  animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================
+   BINTANG
+======================== */
+.stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stars::before,
+.stars::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 35%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 50%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 75%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 45%, rgba(255,255,255,0.9) 0%, transparent 100%);
+  animation: twinkle 4s infinite alternate;
+}
+
+.stars::after {
+  background-image:
+    radial-gradient(1px 1px at 25% 30%, rgba(255,200,220,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 55% 70%, rgba(200,180,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 25%, rgba(255,220,200,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 85%, rgba(180,220,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 95% 55%, rgba(255,200,180,0.8) 0%, transparent 100%);
+  animation: twinkle 3s infinite alternate-reverse;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+
+/* ========================
+   TIPOGRAFI
+======================== */
+.title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.title.glow {
+  color: #ffb3d1;
+  text-shadow: 0 0 24px rgba(255, 100, 160, 0.5), 0 0 48px rgba(255, 100, 160, 0.2);
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #b89ec9;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.story {
+  font-size: 1rem;
+  color: #cdbde0;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  color: #ff85b3;
+  font-weight: 800;
+}
+
+.highlight.big {
+  font-size: 1.6rem;
+  display: block;
+  margin: 16px 0 28px;
+  color: #ff85b3;
+  font-weight: 800;
+}
+
+.hint {
+  color: #ff85b3;
+  font-size: 0.88rem;
+  margin-top: 10px;
+  min-height: 20px;
+}
+
+/* ========================
+   ICON MENGAMBANG
+======================== */
+.float-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  display: block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* ========================
+   TOMBOL
+======================== */
+.btn {
+  background: linear-gradient(135deg, #ff6b9d, #c44dff);
+  color: #fff;
+  border: none;
+  padding: 13px 34px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(255, 107, 157, 0.35);
+  letter-spacing: 0.01em;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(255, 107, 157, 0.55);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 18px rgba(255, 107, 157, 0.35); }
+  50%       { box-shadow: 0 4px 36px rgba(255, 107, 157, 0.8); transform: scale(1.02); }
+}
+
+.choice-buttons {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff6b9d, #ff4081);
+}
+
+.btn-maybe {
+  background: linear-gradient(135deg, #c44dff, #7b4fff);
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #4d6fff, #4daaff);
+}
+
+/* ========================
+   INPUT NAMA
+======================== */
+.input-name {
+  background: rgba(255,255,255,0.08);
+  border: 2px solid rgba(255, 107, 157, 0.4);
+  border-radius: 50px;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  font-family: 'Nunito', sans-serif;
+  color: #fff;
+  text-align: center;
+  width: 280px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  margin-bottom: 8px;
+}
+
+.input-name::placeholder {
+  color: rgba(255,255,255,0.3);
+}
+
+.input-name:focus {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 14px rgba(255, 107, 157, 0.25);
+}
+
+/* ========================
+   CHAT BUBBLE
+======================== */
+.chat-bubble-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px auto;
+  max-width: 400px;
+  text-align: left;
+}
+
+.chat-bubble {
+  padding: 10px 16px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 75%;
+  position: relative;
+  animation: fadeInUp 0.4s ease;
+}
+
+.chat-bubble .chat-name {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.chat-bubble.joan {
+  background: rgba(196, 77, 255, 0.2);
+  border: 1px solid rgba(196, 77, 255, 0.4);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.joan .chat-name {
+  color: #c44dff;
+}
+
+.chat-bubble.ale {
+  background: rgba(255, 107, 157, 0.2);
+  border: 1px solid rgba(255, 107, 157, 0.4);
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.ale .chat-name {
+  color: #ff85b3;
+}
+
+/* ========================
+   HADIAH
+======================== */
+.gift-box-container {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.gift-card {
+  background: rgba(255,255,255,0.07);
+  border: 2px solid rgba(255, 107, 157, 0.25);
+  border-radius: 20px;
+  padding: 22px 30px;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s, border-color 0.3s;
+  min-width: 130px;
+}
+
+.gift-card:hover {
+  transform: scale(1.04);
+  background: rgba(255, 107, 157, 0.12);
+  border-color: #ff6b9d;
+}
+
+.gift-card.opened {
+  background: rgba(255, 107, 157, 0.18);
+  border-color: #ff6b9d;
+  cursor: default;
+}
+
+.gift-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.gift-card.opened .gift-icon {
+  animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+  0%  { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100%{ transform: scale(1); }
+}
+
+.gift-card p {
+  font-size: 0.88rem;
+  color: #b89ec9;
+}
+
+.gift-hint {
+  font-size: 0.72rem !important;
+  color: rgba(255,255,255,0.25) !important;
+}
+
+.gift-reveal {
+  display: none;
+  background: rgba(255, 107, 157, 0.08);
+  border: 1px solid rgba(255, 107, 157, 0.35);
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin: 8px 0;
+  color: #ffd6e8;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  animation: fadeInUp 0.4s ease;
+}
+
+#gift-next-btn {
+  display: none;
+}
+
+/* ========================
+   PETA JARAK
+======================== */
+.map-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.city {
+  text-align: center;
+  padding: 14px 18px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  min-width: 110px;
+}
+
+.city-icon {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.city-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ffb3d1;
+}
+
+.city small {
+  font-size: 0.72rem;
+  color: #7a6a8a;
+}
+
+.distance-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.plane {
+  font-size: 1.6rem;
+  display: block;
+  animation: fly 2s ease-in-out infinite alternate;
+}
+
+@keyframes fly {
+  from { transform: translateX(-6px); }
+  to   { transform: translateX(6px); }
+}
+
+.km-label {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* ========================
+   SURAT
+======================== */
+.confession-content {
+  padding: 16px;
+}
+
+.letter-box {
+  background: rgba(255, 240, 248, 0.05);
+  border: 1px solid rgba(255, 107, 157, 0.25);
+  border-radius: 18px;
+  padding: 26px 28px;
+  text-align: left;
+  margin: 20px 0;
+  line-height: 1.95;
+  color: #ddd0ee;
+  font-size: 0.96rem;
+}
+
+.letter-box p {
+  margin-bottom: 18px;
+}
+
+.big-text {
+  font-size: 1.35rem !important;
+  color: #ff85b3 !important;
+  font-weight: 800;
+  text-align: center;
+  padding: 14px 0;
+  line-height: 1.5 !important;
+}
+
+.sign {
+  color: #b89ec9 !important;
+  font-style: italic;
+  margin-top: 4px !important;
+  margin-bottom: 0 !important;
+}
+
+/* ========================
+   ENDING
+======================== */
+.ending-box {
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin: 20px 0;
+}
+
+.ending-emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 16px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.ending-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffb3d1;
+  margin-bottom: 16px;
+}
+
+.ending-text {
+  color: #cdbde0;
+  line-height: 1.9;
+  font-size: 0.97rem;
+}
+
+/* ========================
+   CONFETTI
+======================== */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ========================
+   RESPONSIF
+======================== */
+@media (max-width: 480px) {
+  .title { font-size: 1.45rem; }
+  .letter-box { padding: 18px 16px; }
+  .map-container { flex-direction: column; gap: 8px; }
+  .distance-line { flex-direction: row; }
+  .plane { animation: none; }
+  .chat-bubble { max-width: 90%; }
+}

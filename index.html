@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Untuk Joan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: INTRO -->
+  <div class="screen active" id="screen-intro">
+    <div class="stars"></div>
+    <div class="content">
+      <div class="float-icon">💌</div>
+      <h1 class="title glow">Ada sesuatu yang pengen gua ceritain...</h1>
+      <p class="subtitle">Dari Ale, buat Joan.</p>
+      <button class="btn" onclick="goTo('screen-who')">Buka</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: INPUT NAMA -->
+  <div class="screen" id="screen-who">
+    <div class="content">
+      <h2 class="title">Hei, kamu siapa?</h2>
+      <p class="subtitle">Ketik nama kamu dulu.</p>
+      <input type="text" id="name-input" class="input-name" placeholder="Nama kamu..." maxlength="20"/>
+      <br/>
+      <button class="btn" onclick="checkName()">Lanjut</button>
+      <p class="hint" id="name-hint"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: BACKSTORY PATAH HATI -->
+  <div class="screen" id="screen-broken">
+    <div class="content">
+      <div class="float-icon">🌧️</div>
+      <h2 class="title">Waktu itu, Ale lagi di titik yang berat.</h2>
+      <p class="story">
+        Baru ditinggal sama HTS-nya. Tanpa penjelasan yang cukup. Cuma pergi.
+      </p>
+      <p class="story">
+        Di saat yang sama, ada freelance project yang udah hampir selesai.
+        Ale udah kerja keras buat itu — begadang, revisi, deadline.
+        Pas mau publikasi, ada bagian yang error.
+      </p>
+      <p class="story">
+        Dua hal itu dateng barengan. Berat banget.
+      </p>
+      <button class="btn" onclick="goTo('screen-discord')">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: DISCORD + ROBLOX -->
+  <div class="screen" id="screen-discord">
+    <div class="content">
+      <div class="float-icon">🎮</div>
+      <h2 class="title">Ale mutusin buat istirahat sebentar.</h2>
+      <p class="story">
+        Buka Discord. Cari server Roblox. Nggak ada tujuan khusus,
+        cuma pengen nggak mikir dulu.
+      </p>
+      <p class="story">
+        Ale kirim chat ngajak main. Nunggu. Nggak ada yang bales.
+      </p>
+      <p class="story">
+        Ale ngilang beberapa jam — balik ke kerjaan, coba benerin errornya,
+        frustrasi, balik lagi ke Discord.
+      </p>
+      <button class="btn" onclick="goTo('screen-joan-appears')">Terus?</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: JOAN BALES -->
+  <div class="screen" id="screen-joan-appears">
+    <div class="content">
+      <div class="float-icon">✨</div>
+      <h2 class="title">Pas Ale balik, ada yang bales.</h2>
+      <div class="chat-bubble-container">
+        <div class="chat-bubble joan">
+          <span class="chat-name">Joan</span>
+          main yuk!
+        </div>
+        <div class="chat-bubble ale">
+          <span class="chat-name">Ale</span>
+          hah? seriusan? gua udah lama ngilang lho
+        </div>
+        <div class="chat-bubble joan">
+          <span class="chat-name">Joan</span>
+          santai, gua masih nunggu kok
+        </div>
+      </div>
+      <p class="story" style="margin-top: 28px;">
+        Joan masih di sana. Masih mau main.
+        Padahal udah malem. Padahal dia ngantuk.
+        Besok siangnya, Joan kerja.
+      </p>
+      <button class="btn" onclick="goTo('screen-after')">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 6: SETELAH MALAM ITU -->
+  <div class="screen" id="screen-after">
+    <div class="content">
+      <div class="float-icon">🌙</div>
+      <h2 class="title">Malam itu Ale main sama Joan.</h2>
+      <p class="story">
+        Nggak lama. Tapi cukup buat napas lagi.
+      </p>
+      <p class="story">
+        Ale nggak bilang apa-apa soal HTS-nya.
+        Nggak bilang soal project yang error.
+        Joan juga nggak nanya.
+      </p>
+      <p class="story">
+        Tapi habis main itu, semuanya kerasa sedikit lebih ringan.
+      </p>
+      <button class="btn" onclick="goTo('screen-realizing')">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 7: MULAI SADAR -->
+  <div class="screen" id="screen-realizing">
+    <div class="content">
+      <div class="float-icon">🦋</div>
+      <h2 class="title">Ale mulai sadar sesuatu.</h2>
+      <p class="story">
+        Joan ada di Timika, Papua. Ale ada di Jakarta.
+        Jarak mereka hampir <strong>3.000 km</strong>.
+      </p>
+      <p class="story">
+        Tapi Joan tetap bales. Joan tetap nunggu.
+        Joan tetap ada — padahal dia ngantuk dan besok harus kerja.
+      </p>
+      <p class="story">
+        Hal kecil. Tapi Ale inget sampai sekarang.
+      </p>
+      <button class="btn" onclick="goTo('screen-gift')">Lanjut</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 8: HADIAH -->
+  <div class="screen" id="screen-gift">
+    <div class="content">
+      <h2 class="title">Ale pengen kasih sesuatu buat Joan.</h2>
+      <p class="subtitle">Dua hal yang udah lama disimpen. Buka dulu.</p>
+      <div class="gift-box-container">
+        <div class="gift-card" id="gift1" onclick="openGift(1)">
+          <div class="gift-icon">🎁</div>
+          <p>Hadiah #1</p>
+          <p class="gift-hint">klik</p>
+        </div>
+        <div class="gift-card" id="gift2" onclick="openGift(2)">
+          <div class="gift-icon">🎁</div>
+          <p>Hadiah #2</p>
+          <p class="gift-hint">klik</p>
+        </div>
+      </div>
+      <div class="gift-reveal" id="gift-reveal-1">
+        <strong>Buket bunga.</strong> Karena Joan layak dapet bunga. Titik.
+      </div>
+      <div class="gift-reveal" id="gift-reveal-2">
+        <strong>Gundam.</strong> Karena Joan kuat, tapi tetap bisa jadi tempat yang aman buat orang lain.
+      </div>
+      <button class="btn" id="gift-next-btn" onclick="goTo('screen-problem')">Tapi ada kendalanya...</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 9: MASALAH JARAK -->
+  <div class="screen" id="screen-problem">
+    <div class="content">
+      <div class="map-container">
+        <div class="city">
+          <span class="city-icon">🏙️</span>
+          <p class="city-name">Jakarta</p>
+          <small>Ale di sini</small>
+        </div>
+        <div class="distance-line">
+          <span class="plane">✈️</span>
+          <span class="km-label">~3.000 km</span>
+        </div>
+        <div class="city">
+          <span class="city-icon">🌿</span>
+          <p class="city-name">Timika, Papua</p>
+          <small>Joan di sini</small>
+        </div>
+      </div>
+      <p class="story">
+        Ale udah siapin bunga sama Gundamnya.
+        Tapi dari Jakarta ke Timika itu hampir 5 jam penerbangan.
+        Hadiahnya belum bisa nyampe sekarang.
+      </p>
+      <button class="btn" onclick="goTo('screen-choice')">Tapi ada yang bisa langsung nyampe.</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 10: KEPUTUSAN -->
+  <div class="screen" id="screen-choice">
+    <div class="content">
+      <h2 class="title">Jadi Ale kirim ini dulu.</h2>
+      <p class="story">
+        Sesuatu yang nggak butuh penerbangan 5 jam.
+        Nggak butuh ongkir. Langsung nyampe.
+      </p>
+      <p class="highlight big">Perasaannya.</p>
+      <button class="btn pulse" onclick="goTo('screen-confession')">Baca suratnya</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 11: SURAT -->
+  <div class="screen" id="screen-confession">
+    <div class="content confession-content">
+      <h2 class="title">Untuk Joan,</h2>
+      <div class="letter-box">
+        <p>
+          Gua lagi di titik yang cukup berantakan waktu itu.
+          Habis ditinggal, project error, dan gua nggak tau harus ngapain.
+        </p>
+        <p>
+          Gua buka Discord, ngajak main Roblox,
+          terus ngilang berjam-jam karena masih nyoba benerin kerjaan.
+        </p>
+        <p>
+          Pas balik, kamu masih ada.
+          Kamu bales. Kamu mau main.
+          Padahal kamu ngantuk. Padahal besok kamu kerja.
+        </p>
+        <p>
+          Gua nggak bilang apa-apa waktu itu. Tapi gua inget itu.
+        </p>
+        <p class="big-text">Gua suka kamu, Joan.</p>
+        <p>
+          Bukan karena kamu sempurna.
+          Tapi karena kamu tetap ada di saat gua nggak minta pun.
+        </p>
+        <p>
+          Bunga sama Gundamnya nyusul.
+          Ini dulu yang bisa langsung nyampe.
+        </p>
+        <p class="sign">— Ale<br/><small>dari Jakarta, dengan serius</small></p>
+      </div>
+      <button class="btn pulse" onclick="goTo('screen-final')">Joan mau balas?</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 12: PILIHAN JOAN -->
+  <div class="screen" id="screen-final">
+    <div class="content">
+      <h2 class="title">Sekarang giliran <span id="final-name" class="highlight">Joan</span>.</h2>
+      <p class="story">Mau balas apa ke Ale?</p>
+      <div class="choice-buttons">
+        <button class="btn btn-yes"   onclick="showEnding('yes')">Gua juga suka Ale.</button>
+        <button class="btn btn-maybe" onclick="showEnding('maybe')">Boleh gua pikir dulu?</button>
+        <button class="btn btn-no"    onclick="showEnding('no')">Gua perlu waktu...</button>
+      </div>
+      <p class="hint" id="send-status"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 13: ENDING -->
+  <div class="screen" id="screen-ending">
+    <div class="stars"></div>
+    <div class="content" id="ending-content"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
