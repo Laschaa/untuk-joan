@@ -129,9 +129,9 @@ function renderEnding(type) {
         <p class="ending-text">
           Jaraknya masih 3.000 km.<br/>
           Penerbangannya masih 10 jam.<br/><br/>
-          Tapi sekarang ada sesuatu yang bikin jarak itu terasa kurang soal.<br/><br/>
+          Tapi sekarang ada sesuatu yang bikin jarak itu terasa kurang soal.<br/>
           Bunga sama Gundamnya nyusul.<br/>
-          <strong>Perasaannya udah nyampe duluan.(Bilang Iya kalau mau wa)</strong>
+          <strong>Perasaannya udah nyampe duluan.(Bilang Iya kalau mau jadi my bini)</strong>
         </p>
       </div>
       <button class="btn" onclick="restart()">Dari awal lagi</button>
