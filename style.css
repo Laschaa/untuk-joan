@@ -243,20 +243,19 @@ body {
 .chat-bubble-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 20px auto;
-  max-width: 400px;
+  gap: 8px;
+  margin: 16px auto;
+  max-width: 460px;
   text-align: left;
 }
 
 .chat-bubble {
-  padding: 10px 16px;
-  border-radius: 18px;
-  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 0.93rem;
   line-height: 1.5;
-  max-width: 75%;
-  position: relative;
-  animation: fadeInUp 0.4s ease;
+  max-width: 78%;
+  animation: fadeInUp 0.3s ease;
 }
 
 .chat-bubble .chat-name {
@@ -264,14 +263,18 @@ body {
   font-size: 0.72rem;
   font-weight: 700;
   margin-bottom: 4px;
-  opacity: 0.6;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
+.chat-time {
+  opacity: 0.55;
+  font-weight: 600 !important;
+}
+
 .chat-bubble.joan {
-  background: rgba(196, 77, 255, 0.2);
-  border: 1px solid rgba(196, 77, 255, 0.4);
+  background: rgba(196, 77, 255, 0.15);
+  border: 1px solid rgba(196, 77, 255, 0.35);
   align-self: flex-start;
   border-bottom-left-radius: 4px;
 }
@@ -281,14 +284,25 @@ body {
 }
 
 .chat-bubble.ale {
-  background: rgba(255, 107, 157, 0.2);
-  border: 1px solid rgba(255, 107, 157, 0.4);
+  background: rgba(255, 107, 157, 0.15);
+  border: 1px solid rgba(255, 107, 157, 0.35);
   align-self: flex-end;
   border-bottom-right-radius: 4px;
 }
 
 .chat-bubble.ale .chat-name {
   color: #ff85b3;
+}
+
+.chat-bubble.system {
+  background: transparent;
+  border: none;
+  align-self: center;
+  color: rgba(255,255,255,0.22);
+  font-size: 0.74rem;
+  padding: 2px 0;
+  font-style: italic;
+  max-width: 100%;
 }
 
 /* ========================
@@ -484,10 +498,11 @@ body {
 }
 
 .ending-title {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 800;
   color: #ffb3d1;
   margin-bottom: 16px;
+  line-height: 1.4;
 }
 
 .ending-text {
