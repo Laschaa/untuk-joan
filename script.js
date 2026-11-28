@@ -125,13 +125,13 @@ function renderEnding(type) {
     container.innerHTML = `
       <div class="ending-box">
         <span class="ending-emoji">🌸</span>
-        <h2 class="ending-title">Ale lagi senyum-senyum sendiri di Jakarta sekarang.</h2>
+        <h2 class="ending-title">Ale bilang "Will you be my girlfriend?"</h2>
         <p class="ending-text">
           Jaraknya masih 3.000 km.<br/>
-          Penerbangannya masih 5 jam.<br/><br/>
+          Penerbangannya masih 10 jam.<br/><br/>
           Tapi sekarang ada sesuatu yang bikin jarak itu terasa kurang soal.<br/><br/>
           Bunga sama Gundamnya nyusul.<br/>
-          <strong>Perasaannya udah nyampe duluan.</strong>
+          <strong>Perasaannya udah nyampe duluan.(Bilang Iya kalau mau wa)</strong>
         </p>
       </div>
       <button class="btn" onclick="restart()">Dari awal lagi</button>
